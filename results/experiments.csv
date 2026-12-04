@@ -1,0 +1,2 @@
+date,model,params,epochs,best_val_acc,test_acc,notes
+2026-12-04,mlp_baseline,1707274,20,0.484,0.4675,"Flatten-512-256-10, ReLU, adam 1e-3, 20 epochs, batch 64"
