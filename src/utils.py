@@ -3,6 +3,7 @@ import datetime
 from pathlib import Path
 
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 
 
@@ -45,3 +46,8 @@ def log_experiment(name, model, history, test_acc=None, notes="",
     # header only on the first write; mode="a" appends after that
     pd.DataFrame([row]).to_csv(path, mode="a", header=not path.exists(), index=False)
     return row
+
+
+def shifted_accuracy(model, x, y, shifts=(0, 1, 2, 4, 8)):
+    """Accuracy on copies of x shifted right by each number of pixels (width axis)."""
+    return {s: model.evaluate(np.roll(x, shift=s, axis=2), y, verbose=0)[1] for s in shifts}
