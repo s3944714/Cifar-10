@@ -1,3 +1,4 @@
 date,model,params,epochs,best_val_acc,test_acc,notes
 2026-12-04,mlp_baseline,1707274,20,0.484,0.4675,"Flatten-512-256-10, ReLU, adam 1e-3, 20 epochs, batch 64"
 2026-12-17,simple_cnn,356810,19,0.782,0.7711,"3 conv blocks 32-64-128, dropout 0.5, adam 1e-3, early stopping p=5"
+2026-12-22,E1_aug,356810,30,0.8066,,"simple CNN + flip/translate 0.1, adam 1e-3, patience 8"
